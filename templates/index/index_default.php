@@ -8,7 +8,7 @@
           src="imgs/pp-logoAsset.svg"
           width="142"
         />
-        <h1 class="bold pt-5">Patrícia Paulino</h1>
+        <h1 class="bold pt-5">Patrícia Paulino (teste)</h1>
         <p class="lead">Conectando empresas a colaboradores de sucesso.</p>
         <div class="p-4">
           <div class="index-social">
