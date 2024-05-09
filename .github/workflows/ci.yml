@@ -1,23 +1,21 @@
-name: patriciapaulinorh.com CI
+name: Deploy patriciapaulinorh.com.br CI
 on:
   push:
     branches:
       - main
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout do repositório
-        uses: actions/checkout@v2
-
+      - name: Checkout do repositorio
+        uses: actions/checkout@1
       - name: Deploy para meu hosting
-        uses: easingthemes/ssh-deploy@v2
-        with:
-          args: "-rltgoDzvO --delete"
-          source: "index.html"
-          ssh-private-key: ${{ secrets.SERVER_SSH_KEY }}
-          remote-host: ${{ secrets.REMOTE_HOST }}
-          remote-user: ${{ secrets.REMOTE_USER }}
-          remote-port: ${{ secrets.REMOTE_PORT }}
-          target: ${{ secrets.REMOTE_TARGET }}
+        uses: easingthemes/ssh-deploy@main
+        env:
+          SSH_PRIVATE_KEY: ${{secrets.SERVER_SSH_KEY}}
+          ARGS: "-rltgoDzvO --delete"
+          SOURCE: "index.php"
+          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
+          REMOTE_USER: ${{ secrets.REMOTE_USER }}
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT }}
+          REMOTE_TARGET: ${{ secrets.REMOTE_TARGET }}
