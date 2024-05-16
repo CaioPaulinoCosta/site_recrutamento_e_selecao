@@ -20,10 +20,10 @@ jobs:
 
       - name: Verificar variáveis de ambiente
         run: |
-          echo "REMOTE_HOST: ${{ secrets.REMOTE_HOST }}"
-          echo "REMOTE_PORT: ${{ secrets.REMOTE_PORT }}"
-          echo "REMOTE_USER: ${{ secrets.REMOTE_USER }}"
-          echo "REMOTE_TARGET: ${{ secrets.REMOTE_TARGET }}"
+          if [ -z "${{ secrets.REMOTE_HOST }}" ]; then echo "REMOTE_HOST is not set"; else echo "REMOTE_HOST is set"; fi
+          if [ -z "${{ secrets.REMOTE_PORT }}" ]; then echo "REMOTE_PORT is not set"; else echo "REMOTE_PORT is set"; fi
+          if [ -z "${{ secrets.REMOTE_USER }}" ]; then echo "REMOTE_USER is not set"; else echo "REMOTE_USER is set"; fi
+          if [ -z "${{ secrets.REMOTE_TARGET }}" ]; then echo "REMOTE_TARGET is not set"; else echo "REMOTE_TARGET is set"; fi
         shell: bash
 
       - name: Deploy para meu hosting
