@@ -18,6 +18,14 @@ jobs:
           echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
 
+      - name: Verificar variáveis de ambiente
+        run: |
+          echo "REMOTE_HOST: ${{ secrets.REMOTE_HOST }}"
+          echo "REMOTE_PORT: ${{ secrets.REMOTE_PORT }}"
+          echo "REMOTE_USER: ${{ secrets.REMOTE_USER }}"
+          echo "REMOTE_TARGET: ${{ secrets.REMOTE_TARGET }}"
+        shell: bash
+
       - name: Deploy para meu hosting
         uses: easingthemes/ssh-deploy@main
         env:
